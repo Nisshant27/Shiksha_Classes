@@ -2,18 +2,17 @@
 
 Work through these in order. Steps 1 to 4 cost nothing and give you a working site. Step 5 is the only paid part apart from a domain.
 
-## 1. Create the database
+## 1. The database (done)
 
-1. Create a project at [supabase.com](https://supabase.com/dashboard) on the free plan. Pick the Mumbai region, and save the database password somewhere private.
-2. On your computer, in this folder:
+The live project is **shiksha-classes** in Supabase, on the free plan in Mumbai. Its tables, access rules and the `send-sms` function were set up on 23 December 2026. It has no demo students.
 
-   ```sh
-   npx supabase login
-   npx supabase link --project-ref YOUR_PROJECT_REF
-   npx supabase db push
-   ```
+Its [dashboard](https://supabase.com/dashboard/project/vdgkymdzgwenqhpxoobp) is where the steps below happen. When a later version adds a file to `supabase/migrations`, apply it from your computer:
 
-`db push` creates the tables and rules. It does not add the demo students.
+```sh
+npx supabase login
+npx supabase link --project-ref vdgkymdzgwenqhpxoobp
+npx supabase db push
+```
 
 **Do not run `supabase config push`.** The local config has demo phone numbers with a fixed login code, which must never reach the live site.
 
@@ -39,9 +38,8 @@ To try the site before buying SMS, add your own number under the phone provider'
 
 1. In [Cloudflare](https://dash.cloudflare.com), go to **Workers & Pages**, create an application and connect this GitHub repository.
 2. Build command: `npm run build`. Deploy command: `npx wrangler deploy`.
-3. Add two **build** variables, from Supabase's **Project Settings, API Keys**:
-   - `VITE_SUPABASE_URL`: the project URL
-   - `VITE_SUPABASE_PUBLISHABLE_KEY`: the *publishable* key, never the secret one
+
+The database address and publishable key are already in `.env.production`, so there are no variables to add.
 
 After this, every merge into `main` updates the site. In Supabase, set **Authentication, URL Configuration, Site URL** to the website's address.
 
@@ -57,12 +55,11 @@ Log in as the admin, then:
 ## 5. Turn on SMS codes
 
 1. Create a [2Factor](https://2factor.in) account and add a small balance. Its site lists SMS OTP at ₹0.16 each (checked 22 December 2026). Ask whether your account can use its default OTP template, or whether you need your own DLT registration first, and what that costs.
-2. In Supabase, under **Authentication, Hooks**, add a **Send SMS** hook of the HTTPS type with the URL `https://YOUR_PROJECT_REF.supabase.co/functions/v1/send-sms`, and copy the secret it generates.
+2. In Supabase, under **Authentication, Hooks**, add a **Send SMS** hook of the HTTPS type with the URL `https://vdgkymdzgwenqhpxoobp.supabase.co/functions/v1/send-sms`, and copy the secret it generates.
 3. Then:
 
    ```sh
    npx supabase secrets set SEND_SMS_HOOK_SECRET='v1,whsec_...' TWOFACTOR_API_KEY='...'
-   npx supabase functions deploy send-sms
    ```
 
    If 2Factor gives you a named template, also set `TWOFACTOR_TEMPLATE`.

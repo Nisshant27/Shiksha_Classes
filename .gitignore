@@ -4,6 +4,7 @@ dist
 .env
 .env.*
 !.env.example
+!.env.production
 *.local
 # Real student data must never be committed: this repository is public.
 backups/
