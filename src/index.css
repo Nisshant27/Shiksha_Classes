@@ -1,0 +1,49 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Mukta', system-ui, sans-serif;
+  --font-display: 'Baloo 2', 'Mukta', system-ui, sans-serif;
+  --color-paper: #f4f7fb;
+  --color-sheet: #ffffff;
+  --color-ink: #17233b;
+  --color-soft: #53607a;
+  --color-rule: #d3dcea;
+  --color-pen: #1c49b8;
+  --color-pen-dark: #143788;
+  --color-wash: #e6edfb;
+  --color-margin: #c62f45;
+  --color-margin-wash: #fdebee;
+  --color-tick: #1d6f48;
+  --color-tick-wash: #e3f4eb;
+  --color-wait: #855300;
+  --color-wait-wash: #fdf1d7;
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.5; }
+  h1, h2, h3 { @apply font-display leading-tight font-semibold text-balance; }
+  button, summary, label, select { @apply cursor-pointer; }
+  :disabled { @apply cursor-not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-pen); outline-offset: 2px; }
+}
+
+@layer components {
+  .field { @apply block w-full min-h-11 rounded-md border border-[#8a97ae] bg-sheet px-3 py-2 text-ink placeholder:text-soft; }
+  textarea.field { @apply min-h-24; }
+  /* Exercise-book paper: blue rules and a red margin. */
+  .ruled {
+    background-color: var(--color-sheet);
+    background-image:
+      linear-gradient(to right, transparent var(--margin-x), #e58e9b var(--margin-x), #e58e9b calc(var(--margin-x) + 2px), transparent calc(var(--margin-x) + 2px)),
+      repeating-linear-gradient(to bottom, transparent 0 calc(var(--line) - 1px), #cfdcf2 calc(var(--line) - 1px) var(--line));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
