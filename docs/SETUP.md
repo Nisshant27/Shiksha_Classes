@@ -24,15 +24,23 @@ In the Supabase dashboard, under **Authentication**:
 2. **Hooks:** add a **Before User Created** hook of the Postgres type, and choose the function `hook_before_user_created`. It refuses unknown numbers before any SMS is paid for.
 3. In the phone settings, set the code to 6 digits and its expiry to 600 seconds.
 
-Then add the admin in the **SQL Editor**, with the real number, starting with 91:
+### Try it with a made-up number
 
-```sql
-insert into public.admins (phone, name) values ('91XXXXXXXXXX', 'Name');
-```
+No real phone number is needed until step 5.
 
-Only the numbers in `admins` can manage the site. The website itself cannot add one.
+1. In the Phone settings, under **Test Phone Numbers and OTPs**, enter `919000000001=` followed by six digits of your own. Do not use `123456`, because this public repository shows it. No SMS is sent for a test number.
+2. In the **Table Editor**, open `admins` and insert a row with phone `919000000001` and name `Test`.
 
-To try the site before buying SMS, add your own number under the phone provider's **test phone numbers**, with a code you choose. Remove it before you add real students.
+When the website is online, log in with 9000000001 and your six digits. Add only made-up students for now.
+
+### Change to the real admin number, later
+
+Do this yourself in the Supabase dashboard. Never put a real number in this repository, an issue or a chat.
+
+1. In the **Table Editor**, open `admins` and insert a row with the real number: 91, then the ten digits, with no plus sign or spaces.
+2. Delete the `919000000001` row, and remove the test number from the Phone settings. Do both: that number may belong to a stranger, who could otherwise log in as the admin once real SMS is on.
+
+Visitors and parents cannot read the `admins` table. Only the numbers in it can manage the site, and the website itself cannot add one.
 
 ## 3. Put the website online
 
