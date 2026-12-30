@@ -6,6 +6,7 @@ import { errorText } from '../lib/supabase'
 const look = {
   main: 'bg-pen text-white hover:bg-pen-dark disabled:bg-[#8a97ae]',
   plain: 'border border-[#8a97ae] bg-sheet text-ink hover:border-pen hover:text-pen disabled:text-soft',
+  sun: 'bg-sun text-pen-dark hover:bg-[#ffd940]',
   quiet: 'text-pen underline-offset-4 hover:underline px-2! disabled:text-soft',
   danger: 'text-margin underline-offset-4 hover:underline px-2! disabled:text-soft',
 }
@@ -35,7 +36,7 @@ export function Field({ label, hint, children }: { label: string; hint?: ReactNo
 export const Page = ({ title, actions, children }: { title: string; actions?: ReactNode; children: ReactNode }) => (
   <div className="space-y-6">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h1 className="text-3xl">{title}</h1>
+      <h1 className="text-3xl text-pen">{title}</h1>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
     </div>
     {children}
@@ -73,7 +74,7 @@ export function FeeTag({ status }: { status: string }) {
 export const Stat = ({ label, value, note, to, bad }: { label: string; value: ReactNode; note?: ReactNode; to?: string; bad?: boolean }) => {
   const inner = <>
     <p className="text-base text-soft">{label}</p>
-    <p className={`font-display text-3xl font-semibold ${bad ? 'text-margin' : ''}`}>{value}</p>
+    <p className={`font-display text-2xl font-bold sm:text-3xl ${bad ? 'text-margin' : ''}`}>{value}</p>
     {note && <p className="text-base text-soft">{note}</p>}
   </>
   const cls = 'block rounded-lg border border-rule bg-sheet p-4'
