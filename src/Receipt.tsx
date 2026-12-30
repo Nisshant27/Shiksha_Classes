@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, useParams } from 'react-router'
 import { Button, buttonClass, Load } from './components/ui'
+import { Logo } from './components/Logo'
 import { useSettings, type Payment } from './lib/data'
 import { formatDate, formatMonth, formatPhone, receiptNo, rupees } from './lib/format'
 import { useIsAdmin } from './lib/session'
@@ -39,7 +40,7 @@ export function Receipt() {
           </div>
           <article className="rounded-lg border-2 border-pen bg-sheet p-6">
             <header className="border-b-2 border-pen pb-4">
-              <p className="font-display text-2xl font-semibold text-pen">Shiksha Classes</p>
+              <Logo className="mb-2 h-14 text-pen" />
               {settings?.address && <p className="text-base whitespace-pre-line text-soft">{settings.address}</p>}
               {settings?.phone && <p className="text-base text-soft">{formatPhone(settings.phone)}</p>}
             </header>

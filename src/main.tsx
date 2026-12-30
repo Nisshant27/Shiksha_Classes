@@ -1,7 +1,7 @@
 import '@fontsource/mukta/400.css'
 import '@fontsource/mukta/600.css'
 import '@fontsource/mukta/700.css'
-import '@fontsource/baloo-2/600.css'
+import '@fontsource/montserrat/700.css'
 import './index.css'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { StrictMode } from 'react'

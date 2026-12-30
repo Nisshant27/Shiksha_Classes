@@ -78,8 +78,8 @@ export function FeesChart({ months }: { months: FeeMonth[] }) {
     <div>
       <div className="mb-3 flex flex-wrap justify-between gap-x-6 gap-y-1 text-base text-soft">
         <div className="flex gap-4">
-          <span className="flex items-center gap-2"><i className="size-3 rounded-sm bg-pen" />Paid</span>
-          <span className="flex items-center gap-2"><i className="size-3 rounded-sm bg-[#b9ccf3]" />Not paid yet</span>
+          <span className="flex items-center gap-2"><i className="size-3 rounded-sm bg-panel" />Paid</span>
+          <span className="flex items-center gap-2"><i className="size-3 rounded-sm bg-sun" />Not paid yet</span>
         </div>
         <p aria-live="polite" className="min-h-6">
           {shown && <><b className="text-ink">{rupees(shown.paid)}</b> of {rupees(shown.billed)} for {formatMonth(shown.month)}</>}
@@ -91,8 +91,8 @@ export function FeesChart({ months }: { months: FeeMonth[] }) {
             aria-label={`${formatMonth(m.month)}: ${rupees(m.paid)} paid of ${rupees(m.billed)}`}
             className="flex h-40 flex-1 flex-col items-center justify-end">
             <span className={`flex w-6 flex-col justify-end gap-0.5 ${active === null || active === i ? '' : 'opacity-50'}`} style={{ height: `${(100 * m.billed) / max}%` }}>
-              {m.billed > m.paid && <span className="rounded-t bg-[#b9ccf3]" style={{ flexGrow: m.billed - m.paid, flexBasis: 0 }} />}
-              {m.paid > 0 && <span className={`bg-pen ${m.billed > m.paid ? '' : 'rounded-t'}`} style={{ flexGrow: m.paid, flexBasis: 0 }} />}
+              {m.billed > m.paid && <span className="rounded-t bg-sun" style={{ flexGrow: m.billed - m.paid, flexBasis: 0 }} />}
+              {m.paid > 0 && <span className={`bg-panel ${m.billed > m.paid ? '' : 'rounded-t'}`} style={{ flexGrow: m.paid, flexBasis: 0 }} />}
             </span>
           </button>
         ))}

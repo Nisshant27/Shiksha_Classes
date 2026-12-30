@@ -32,12 +32,11 @@ export function ParentHome() {
 
   return (
     <div className="space-y-8">
-      {/* The label from the front of an exercise book. */}
-      <div className="rounded-lg border-2 border-pen bg-sheet p-5">
+      <div className="rounded-xl bg-pen p-5 text-white">
         <h1 className="text-3xl">{child.name}</h1>
-        <p className="mt-1 text-soft">{child.batches.name}{child.school && `, ${child.school}`}</p>
-        <div className="mt-4 border-t border-pen/40 pt-3">
-          <p className="text-base text-soft">Next class</p>
+        <p className="mt-1 text-white/85">{child.batches.name}{child.school && `, ${child.school}`}</p>
+        <div className="mt-4 border-t border-white/30 pt-3">
+          <p className="text-base text-sun">Next class</p>
           <p className="text-lg font-semibold">
             {next ? <>{next.daysAway === 0 ? 'Today' : next.daysAway === 1 ? 'Tomorrow' : formatDay(next.date)}, {formatTime(next.session.starts_at)} to {formatTime(next.session.ends_at)}{next.session.subject && `, ${next.session.subject}`}</>
               : batches.data && notices.data ? 'No class timings have been added yet' : '…'}

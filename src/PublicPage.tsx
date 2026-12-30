@@ -1,5 +1,6 @@
 import { useMutation } from '@tanstack/react-query'
 import { Link } from 'react-router'
+import { Logo } from './components/Logo'
 import { buttonClass, Field, Form, Sheet, text } from './components/ui'
 import { useSettings } from './lib/data'
 import { CLASS_LEVELS, formatPhone, normalizePhone } from './lib/format'
@@ -11,25 +12,23 @@ export function PublicPage() {
   const subjects = s?.subjects ?? ['English', 'Hindi', 'Maths', 'Science', 'SST']
   return (
     <>
-      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
-        <p className="font-display text-xl font-semibold text-pen sm:text-2xl">Shiksha Classes</p>
+      <header className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
+        <Logo className="h-12 text-pen sm:h-16" />
         <Link to="/login" className={buttonClass('plain')}>Parent login</Link>
       </header>
       <main>
-        {/* The top of the page is a page from an exercise book, with its name label. */}
-        <div className="ruled border-y border-rule [--line:3rem] [--margin-x:1.25rem] sm:[--line:4rem] sm:[--margin-x:max(4rem,calc(50vw-28rem))]">
-          <div className="mx-auto grid max-w-5xl gap-(--line) py-(--line) pr-4 pl-9 sm:pl-24 md:grid-cols-[1.2fr_1fr] lg:pl-28">
-            {/* Every line of text is one ruled line tall, so the writing sits on the rules. */}
+        <div className="bg-pen text-white">
+          <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 py-12 sm:py-20 md:grid-cols-[1.2fr_1fr]">
             <div>
-              <h1 className="text-[2.6rem] leading-(--line)! text-pen-dark sm:text-6xl">Tuition for classes 6&nbsp;to&nbsp;11</h1>
-              {s?.tagline && <p className="text-xl leading-(--line)">{s.tagline}</p>}
-              <a href="#enquiry" className={`${buttonClass()} mt-[calc(var(--line)/2)]`}>Ask about admission</a>
+              <h1 className="text-4xl sm:text-[3.4rem]">Tuition for classes 6&nbsp;to&nbsp;11</h1>
+              {s?.tagline && <p className="mt-4 text-xl">{s.tagline}</p>}
+              <a href="#enquiry" className={`${buttonClass('sun')} mt-7`}>Ask about admission</a>
             </div>
-            <dl className="self-start rounded-md border-2 border-pen bg-sheet p-5 shadow-[0_2px_0_#1c49b8]">
+            <dl className="rounded-xl bg-sheet px-6 py-3 text-ink">
               {[['Classes', '6, 7, 8, 9, 10 and 11'], ['Subjects', subjects.join(', ')],
                 ...(s?.phone ? [['Phone', formatPhone(s.phone)]] : [])].map(([k, v]) => (
-                <div key={k} className="flex gap-3 border-b border-pen/40 py-2.5 last:border-0">
-                  <dt className="w-20 shrink-0 text-soft">{k}</dt><dd className="font-semibold">{v}</dd>
+                <div key={k} className="border-b border-rule py-3 last:border-0">
+                  <dt className="text-base text-soft">{k}</dt><dd className="text-lg font-bold text-pen">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -37,15 +36,15 @@ export function PublicPage() {
         </div>
 
         <div className="mx-auto max-w-5xl space-y-14 px-4 py-14">
-          {s?.about && <section className="max-w-2xl space-y-3"><h2 className="text-3xl">About the classes</h2><p className="text-lg whitespace-pre-line">{s.about}</p></section>}
+          {s?.about && <section className="max-w-2xl space-y-3"><h2 className="text-3xl text-pen">About the classes</h2><p className="text-lg whitespace-pre-line">{s.about}</p></section>}
           <section className="max-w-2xl space-y-3">
-            <h2 className="text-3xl">For parents</h2>
+            <h2 className="text-3xl text-pen">For parents</h2>
             <p className="text-lg">Log in with your phone number to see your child’s fees, attendance, test marks, homework and class timings.</p>
             <Link to="/login" className={buttonClass('plain')}>Parent login</Link>
           </section>
           <section id="enquiry" className="grid gap-8 md:grid-cols-2">
             <div className="space-y-3">
-              <h2 className="text-3xl">Ask about admission</h2>
+              <h2 className="text-3xl text-pen">Ask about admission</h2>
               <p className="text-lg">Leave your number and we will call you back.</p>
               {s && (s.phone || s.email || s.address) && (
                 <address className="space-y-2 not-italic">

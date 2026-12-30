@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate } from 'react-router'
+import { Logo } from './components/Logo'
 import { Button, Field, Form, Problem, text } from './components/ui'
 import { useMutation } from '@tanstack/react-query'
 import { formatPhone, normalizePhone } from './lib/format'
@@ -44,30 +45,36 @@ export function Login() {
 
   if (session && isAdmin.data !== undefined) return <Navigate to={isAdmin.data ? '/admin' : '/app'} replace />
   return (
-    <main className="mx-auto max-w-md px-4 py-10">
-      <Link to="/" className="font-display text-xl font-semibold text-pen">Shiksha Classes</Link>
-      <h1 className="mt-8 mb-6 text-3xl">{phone ? 'Enter the code' : 'Log in'}</h1>
-      <Problem error={isAdmin.error} />
-      {!phone ? (
-        <Form key="phone" save={send} label={send.isPending ? 'Sending…' : 'Send code'} onSave={(f) => send.mutate(text(f, 'phone'))}>
-          <Field label="Mobile number" hint="Use the number you gave to Shiksha Classes. We will send a 6-digit code by SMS.">
-            <input name="phone" type="tel" inputMode="tel" autoComplete="tel-national" required autoFocus />
-          </Field>
-        </Form>
-      ) : (
-        <Form key="code" save={check} label="Log in" onSave={(f) => check.mutate(text(f, 'code'))}>
-          <Field label="6-digit code" hint={`Sent to ${formatPhone(phone)}`}>
-            <input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" required autoFocus className="text-2xl tracking-[0.3em]" />
-          </Field>
-          <Problem error={send.error} />
-          <div className="flex flex-wrap gap-2">
-            <Button kind="quiet" disabled={wait > 0 || send.isPending} onClick={() => send.mutate(phone)}>
-              {wait > 0 ? `Send again in ${wait}s` : 'Send again'}
-            </Button>
-            <Button kind="quiet" onClick={() => { setPhone(''); check.reset(); send.reset() }}>Change number</Button>
-          </div>
-        </Form>
-      )}
-    </main>
+    <div className="min-h-dvh">
+      <header className="bg-pen px-4 pt-10 pb-28 text-white">
+        <Link to="/" className="mx-auto block w-fit"><Logo className="h-16 sm:h-20" /></Link>
+      </header>
+      <main className="mx-auto -mt-16 max-w-md px-4 pb-10">
+        <div className="rounded-xl border border-rule bg-sheet p-6 shadow-lg">
+          <h1 className="mb-6 text-3xl text-pen">{phone ? 'Enter the code' : 'Log in'}</h1>
+          <Problem error={isAdmin.error} />
+          {!phone ? (
+            <Form key="phone" save={send} label={send.isPending ? 'Sending…' : 'Send code'} onSave={(f) => send.mutate(text(f, 'phone'))}>
+              <Field label="Mobile number" hint="Use the number you gave to Shiksha Classes. We will send a 6-digit code by SMS.">
+                <input name="phone" type="tel" inputMode="tel" autoComplete="tel-national" required autoFocus />
+              </Field>
+            </Form>
+          ) : (
+            <Form key="code" save={check} label="Log in" onSave={(f) => check.mutate(text(f, 'code'))}>
+              <Field label="6-digit code" hint={`Sent to ${formatPhone(phone)}`}>
+                <input name="code" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9 ]{6,7}" required autoFocus className="text-2xl tracking-[0.3em]" />
+              </Field>
+              <Problem error={send.error} />
+              <div className="flex flex-wrap gap-2">
+                <Button kind="quiet" disabled={wait > 0 || send.isPending} onClick={() => send.mutate(phone)}>
+                  {wait > 0 ? `Send again in ${wait}s` : 'Send again'}
+                </Button>
+                <Button kind="quiet" onClick={() => { setPhone(''); check.reset(); send.reset() }}>Change number</Button>
+              </div>
+            </Form>
+          )}
+        </div>
+      </main>
+    </div>
   )
 }
